@@ -4,8 +4,19 @@ Catálogo de tênis em 3D com realidade aumentada, acessado por QR code. O clien
 vê o tênis no navegador do celular, gira o produto, escolhe cor e tamanho, coloca o tênis no ambiente
 pela câmera e fecha a compra pelo WhatsApp. Não precisa instalar nenhum app.
 
-<!-- Depois de publicar, adicione aqui o link da demonstração e uma captura de tela:
-     ![Captura de tela](docs/captura.png) -->
+## Sobre o trabalho
+
+Projeto da disciplina de Realidade Virtual e Aumentada – Ciência da Computação.
+
+**Professor(a):** Everton Simões da Motta
+
+**Integrantes:**
+
+- Bryan Pollo Ricci - RA: 638308
+- Geison Rubieltno Nunes de Souza - RA: 634999
+- Luís Fernando Moyses Vílas Boas - RA: 634557
+- Luís Henrique dos Santos Fedochenco Alves - RA: 638229
+- Luiz Felipe Gomes de Mendonça - RA: 634557
 
 ## Funcionalidades
 
