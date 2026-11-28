@@ -107,13 +107,6 @@ arquivo abaixo de 5 MB.
 - No Android, o AR pode abrir com a cor padrão.
 - Modelos escaneados podem precisar de ajuste de escala para aparecer no tamanho real.
 
-## Próximos passos
-
-- Seletor de modelos na própria página, para usar um QR code só
-- Ajuste de escala por produto
-- Registro de escaneamentos e tempo de visualização
-- Painel para o lojista enviar o modelo e gerar página e QR automaticamente
-
 ## Créditos
 
 - Modelo de demonstração: *MaterialsVariantsShoe*, do repositório
