@@ -1,0 +1,15 @@
+# QR codes gerados (dependem do endereço do site)
+qrs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node
+node_modules/
