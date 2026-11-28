@@ -7,6 +7,20 @@ pela câmera e fecha a compra pelo WhatsApp. Não precisa instalar nenhum app.
 <!-- Depois de publicar, adicione aqui o link da demonstração e uma captura de tela:
      ![Captura de tela](docs/captura.png) -->
 
+## Sobre o trabalho
+
+Projeto da disciplina de Realidade Virtual e Aumentada – Ciência da Computação.
+
+**Professor(a):** Everton Simões da Motta
+
+**Integrantes:**
+
+- Bryan Pollo Ricci - RA: 638308
+- Geison Rubieltno Nunes de Souza - RA: 634999
+- Luís Fernando Moyses Vílas Boas - RA: 634557
+- Luís Henrique dos Santos Fedochenco Alves - RA: 638229
+- Luiz Felipe Gomes de Mendonça - RA: 634557
+
 ## Funcionalidades
 
 - Visualizador 3D interativo (girar e aproximar o produto)
@@ -106,13 +120,6 @@ arquivo abaixo de 5 MB.
 - A troca de cor só funciona em modelos com variantes de material.
 - No Android, o AR pode abrir com a cor padrão.
 - Modelos escaneados podem precisar de ajuste de escala para aparecer no tamanho real.
-
-## Próximos passos
-
-- Seletor de modelos na própria página, para usar um QR code só
-- Ajuste de escala por produto
-- Registro de escaneamentos e tempo de visualização
-- Painel para o lojista enviar o modelo e gerar página e QR automaticamente
 
 ## Créditos
 
