@@ -1,0 +1,26 @@
+{
+  "loja": {
+    "nome": "Teste",
+    "whatsapp": "5511999999999"
+  },
+  "produtos": {
+    "tenis-demo": {
+      "nome": "Tênis Urbano Teste",
+      "preco": 399.9,
+      "modelo": "modelos/tenis-demo.glb",
+      "cores": [
+        { "nome": "Midnight", "variante": "midnight", "hex": "#1d2433" },
+        { "nome": "Beach", "variante": "beach", "hex": "#e8d9b5" },
+        { "nome": "Street", "variante": "street", "hex": "#8a8f98" }
+      ],
+      "tamanhos": [37, 38, 39, 40, 41, 42, 43, 44]
+    },
+    "tenis-puma": {
+       "nome": "Tênis Puma",
+       "preco": 500,
+       "modelo": "modelos/tenis-puma.glb",
+       "tamanhos": [43]
+     }
+  }
+}
+

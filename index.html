@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tênis em 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+:root{--palco:#E3E6EA;--papel:#F6F7F9;--tinta:#17202C;--cobalto:#2340F0;--linha:#C8CDD4;--apagado:#5B6675}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--papel);color:var(--tinta)}
+.pagina{display:grid;min-height:100svh}
+.palco{position:relative;background:var(--palco);height:62svh;min-height:380px;overflow:hidden}
+.palco h1{position:absolute;z-index:0;top:18px;left:18px;right:18px;pointer-events:none;
+  font-stretch:125%;font-weight:900;font-size:clamp(2.6rem,15vw,5.5rem);line-height:.92;letter-spacing:-.02em}
+model-viewer{position:absolute;inset:0;z-index:1;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:var(--cobalto)}
+.painel{padding:22px 20px calc(40px + env(safe-area-inset-bottom));max-width:480px}
+.preco{font-size:1.7rem;font-weight:800;font-stretch:112%}
+.grupo{border:0;padding:0;margin-top:22px}
+.grupo legend{font-size:.9rem;color:var(--apagado);margin-bottom:10px;padding:0}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 16px;
+  border:1.5px solid var(--linha);border-radius:12px;background:#fff;font-weight:600}
+.chip input:checked+span{border-color:var(--cobalto);box-shadow:inset 0 0 0 1px var(--cobalto)}
+.chip input:focus-visible+span{outline:3px solid var(--cobalto);outline-offset:2px}
+.amostra{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.acoes{display:grid;gap:10px;margin-top:28px}
+.botao{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:14px;
+  font:inherit;font-weight:700;font-size:1.05rem;text-decoration:none;color:#fff;cursor:pointer}
+.botao:focus-visible{outline:3px solid var(--cobalto);outline-offset:3px}
+.ar{background:var(--cobalto)}
+.comprar{background:var(--tinta)}
+.dica{color:var(--apagado);font-size:.95rem;line-height:1.4}
+@media (min-width:900px){
+  .pagina{grid-template-columns:minmax(0,1.4fr) minmax(360px,1fr)}
+  .palco{height:100svh}
+  .painel{align-self:center;padding:48px}
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <section class="palco">
+    <h1 id="nome"></h1>
+    <model-viewer id="visualizador" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto"
+      camera-controls auto-rotate touch-action="pan-y" shadow-intensity="1.2" shadow-softness="1"
+      environment-image="neutral" interaction-prompt="auto"></model-viewer>
+  </section>
+
+  <main class="painel">
+    <p class="preco" id="preco"></p>
+    <fieldset class="grupo" id="grupo-cor"><legend>Cor</legend><div class="opcoes" id="cores"></div></fieldset>
+    <fieldset class="grupo" id="grupo-tamanho"><legend>Tamanho</legend><div class="opcoes" id="tamanhos"></div></fieldset>
+    <div class="acoes">
+      <button class="botao ar" id="ver-ar" type="button" hidden>Ver no meu espaço</button>
+      <p class="dica" id="dica-ar" hidden>Para ver o tênis no seu espaço, abra este link no celular.</p>
+      <a class="botao comprar" id="comprar" target="_blank" rel="noopener">Comprar pelo WhatsApp</a>
+    </div>
+  </main>
+</div>
+
+<script>
+const mv = document.getElementById('visualizador');
+const painel = document.querySelector('.painel');
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) mv.removeAttribute('auto-rotate');
+
+fetch('produtos.json')
+  .then(r => r.json())
+  .then(iniciar)
+  .catch(() => { painel.textContent = 'Não foi possível carregar o produto. Tente abrir o link novamente.'; });
+
+function iniciar(dados) {
+  const slug = new URLSearchParams(location.search).get('p') || Object.keys(dados.produtos)[0];
+  const p = dados.produtos[slug];
+  if (!p) { painel.textContent = 'Produto não encontrado. Confira o link ou o QR code.'; return; }
+
+  document.title = p.nome + ' em 3D';
+  document.getElementById('nome').textContent = p.nome;
+  document.getElementById('preco').textContent =
+    new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(p.preco);
+  mv.alt = p.nome + ' em 3D';
+  mv.src = p.modelo;
+
+  let cor = p.cores && p.cores[0];
+  let tamanho = null;
+
+  const comprar = document.getElementById('comprar');
+  function atualizarLink() {
+    const msg = 'Olá! Quero o ' + p.nome + (cor ? ', cor ' + cor.nome : '') + (tamanho ? ', tamanho ' + tamanho : '') + '.';
+    comprar.href = 'https://wa.me/' + dados.loja.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+
+  function criarOpcao(container, grupo, valor, rotulo, aoEscolher, marcado, amostra) {
+    const label = document.createElement('label');
+    label.className = 'chip';
+    const input = document.createElement('input');
+    input.type = 'radio'; input.name = grupo; input.checked = marcado;
+    input.addEventListener('change', () => { aoEscolher(valor); atualizarLink(); });
+    const span = document.createElement('span');
+    if (amostra) {
+      const a = document.createElement('i');
+      a.className = 'amostra'; a.style.background = amostra;
+      span.appendChild(a);
+    }
+    span.appendChild(document.createTextNode(rotulo));
+    label.append(input, span);
+    container.appendChild(label);
+  }
+
+  if (p.cores && p.cores.length) {
+    p.cores.forEach((c, i) => criarOpcao(document.getElementById('cores'), 'cor', c, c.nome,
+      v => { cor = v; mv.variantName = v.variante; }, i === 0, c.hex));
+  } else document.getElementById('grupo-cor').hidden = true;
+
+  if (p.tamanhos && p.tamanhos.length) {
+    p.tamanhos.forEach(t => criarOpcao(document.getElementById('tamanhos'), 'tamanho', t, String(t),
+      v => { tamanho = v; }, false));
+  } else document.getElementById('grupo-tamanho').hidden = true;
+
+  atualizarLink();
+
+  mv.addEventListener('load', () => {
+    if (cor && cor.variante) mv.variantName = cor.variante;
+    const verAR = document.getElementById('ver-ar');
+    if (mv.canActivateAR) {
+      verAR.hidden = false;
+      verAR.addEventListener('click', () => mv.activateAR());
+    } else {
+      document.getElementById('dica-ar').hidden = false;
+    }
+  });
+}
+</script>
+</body>
+</html>
